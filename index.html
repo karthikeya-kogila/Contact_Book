@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Contact Book</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Contact Book</h1>
+
+<div class="layout">
+
+    <div class="sidebar">
+        <button class="add-btn" onclick="openAddForm()">+ Add Contact</button>
+
+        <h4>Recent Contacts</h4>
+        <div id="recentContacts"></div>
+    </div>
+
+    <div class="main">
+
+        <div class="top-bar">
+            <input type="text" id="search" placeholder="Search contacts..." oninput="searchContacts()">
+        </div>
+
+        <div class="tabs">
+
+    <button id="allTab" onclick="showAllContacts()" class="active-tab">
+        All Contacts
+    </button>
+
+    <button id="favTab" onclick="showFavouriteContacts()">
+        Favourites
+    </button>
+
+    <button onclick="sortAZ()">
+        A–Z
+    </button>
+
+    <button onclick="sortZA()">
+        Z–A
+    </button>
+
+</div>
+
+        <div class="contact-count">
+            <span id="totalCount">0 Contacts</span>
+        </div>
+
+        <div id="contactList"></div>
+
+    </div>
+
+</div>
+
+<div id="contactModal" class="modal">
+    <div class="modal-content">
+        <h3>Add Contact</h3>
+
+        <input type="text" id="name" placeholder="Enter Name">
+        <input type="text" id="mobile" placeholder="Enter Mobile">
+        <input type="email" id="email" placeholder="Enter Email">
+        <input type="file" id="photo" accept="image/*">
+
+        <div class="modal-buttons">
+            <button onclick="saveContact()">Save</button>
+            <button onclick="closeModal()" class="cancel-btn">Cancel</button>
+        </div>
+    </div>
+</div>
+
+<script src="main.js"></script>
+
+</body>
+</html>
